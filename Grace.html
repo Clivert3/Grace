@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <title>Grace Fashions</title>
+    <style>
+    :root {
+        --brand-red: #b91c2a;
+        --brand-dark: #1d1d1f;
+    }
+
+    body {
+        padding-top: 84px;
+    }
+
+    .gf-navbar {
+        min-height: 84px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid rgba(29, 29, 31, 0.08);
+        box-shadow: 0 8px 30px rgba(29, 29, 31, 0.08);
+        backdrop-filter: blur(10px);
+    }
+
+    .gf-navbar .container {
+        min-height: 84px;
+    }
+
+    .gf-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--brand-dark) !important;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+    }
+
+    .gf-logo {
+        width: 220px;
+        max-height: 64px;
+        object-fit: contain;
+    }
+
+    .gf-navbar .nav-link {
+        position: relative;
+        margin: 0 0.15rem;
+        padding: 0.75rem 0.9rem !important;
+        color: #4b4b4f;
+        font-size: 0.92rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        transition: color 0.2s ease;
+    }
+
+    .gf-navbar .nav-link::after {
+        position: absolute;
+        right: 0.9rem;
+        bottom: 0.45rem;
+        left: 0.9rem;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--brand-red);
+        content: "";
+        transform: scaleX(0);
+        transition: transform 0.2s ease;
+    }
+
+    .gf-navbar .nav-link:hover,
+    .gf-navbar .nav-link:focus,
+    .gf-navbar .nav-link.active {
+        color: var(--brand-red) !important;
+    }
+
+    .gf-navbar .nav-link:hover::after,
+    .gf-navbar .nav-link:focus::after,
+    .gf-navbar .nav-link.active::after {
+        transform: scaleX(1);
+    }
+
+    .gf-shop-button {
+        margin-left: 0.75rem;
+        padding: 0.65rem 1.1rem;
+        border: 1px solid var(--brand-red);
+        border-radius: 999px;
+        background: var(--brand-red);
+        color: #fff;
+        font-size: 0.92rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .gf-shop-button:hover,
+    .gf-shop-button:focus {
+        background: #991622;
+        color: #fff;
+        transform: translateY(-1px);
+    }
+
+    .gf-navbar .navbar-toggler {
+        width: 44px;
+        height: 44px;
+        border: 1px solid #dedee2;
+        border-radius: 10px;
+        box-shadow: none;
+    }
+
+    .gf-navbar .navbar-toggler:focus {
+        box-shadow: 0 0 0 0.2rem rgba(185, 28, 42, 0.15);
+    }
+
+    @media (max-width: 991.98px) {
+        body {
+            padding-top: 76px;
+        }
+
+        .gf-logo {
+            width: 170px;
+            max-height: 52px;
+        }
+
+        .gf-navbar,
+        .gf-navbar .container {
+            min-height: 76px;
+        }
+
+        .gf-navbar .navbar-collapse {
+            margin: 0 -0.75rem;
+            padding: 0.75rem;
+            border-top: 1px solid #eeeef0;
+            background: #fff;
+        }
+
+        .gf-navbar .nav-link {
+            border-radius: 8px;
+        }
+
+        .gf-navbar .nav-link::after {
+            display: none;
+        }
+
+        .gf-navbar .nav-link:hover,
+        .gf-navbar .nav-link:focus,
+        .gf-navbar .nav-link.active {
+            background: #fff3f4;
+        }
+
+        .gf-shop-button {
+            display: block;
+            margin: 0.5rem 0.15rem 0;
+            text-align: center;
+        }
+    }
+
+    .gf-hero {
+        min-height: calc(100vh - 84px);
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        background:
+            radial-gradient(circle at 8% 20%, rgba(185, 28, 42, 0.08), transparent 24rem),
+            linear-gradient(135deg, #fff 0%, #fff 62%, #f8f4f4 62%, #f8f4f4 100%);
+    }
+
+    .gf-hero-content {
+        max-width: 580px;
+        padding: 4.5rem 0;
+    }
+
+    .gf-hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        color: var(--brand-red);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+    }
+
+    .gf-hero-eyebrow::before {
+        width: 38px;
+        height: 2px;
+        background: var(--brand-red);
+        content: "";
+    }
+
+    .gf-hero h1 {
+        max-width: 620px;
+        margin: 1.1rem 0 1.25rem;
+        color: var(--brand-dark);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(3.4rem, 6vw, 6rem);
+        font-weight: 700;
+        letter-spacing: -0.055em;
+        line-height: 0.92;
+    }
+
+    .gf-hero h1 em {
+        color: var(--brand-red);
+        font-style: italic;
+        font-weight: inherit;
+    }
+
+    .gf-hero-copy {
+        max-width: 530px;
+        margin-bottom: 1.75rem;
+        color: #67676d;
+        font-size: 1.08rem;
+        line-height: 1.75;
+    }
+
+    .gf-hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .gf-primary-button,
+    .gf-secondary-button {
+        display: inline-flex;
+        min-height: 54px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        padding: 0.85rem 1.5rem;
+        font-weight: 800;
+        text-decoration: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .gf-primary-button {
+        border: 1px solid var(--brand-red);
+        background: var(--brand-red);
+        color: #fff;
+        box-shadow: 0 12px 28px rgba(185, 28, 42, 0.18);
+    }
+
+    .gf-secondary-button {
+        border: 1px solid #d9d9de;
+        background: #fff;
+        color: var(--brand-dark);
+    }
+
+    .gf-primary-button:hover,
+    .gf-primary-button:focus {
+        background: #991622;
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 16px 32px rgba(185, 28, 42, 0.24);
+    }
+
+    .gf-secondary-button:hover,
+    .gf-secondary-button:focus {
+        border-color: var(--brand-dark);
+        color: var(--brand-dark);
+        transform: translateY(-2px);
+    }
+
+    .gf-hero-image-wrap {
+        position: relative;
+        min-height: 580px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 3.5rem 0;
+    }
+
+    .gf-hero-image {
+        width: min(92%, 520px);
+        height: 520px;
+        border-radius: 260px 260px 28px 28px;
+        box-shadow: 0 24px 60px rgba(29, 29, 31, 0.16);
+        object-fit: cover;
+        object-position: center top;
+    }
+
+    .gf-hero-badge {
+        position: absolute;
+        bottom: 74px;
+        left: 0;
+        max-width: 210px;
+        border: 1px solid rgba(29, 29, 31, 0.08);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.94);
+        box-shadow: 0 16px 38px rgba(29, 29, 31, 0.14);
+        padding: 1rem 1.15rem;
+        backdrop-filter: blur(10px);
+    }
+
+    .gf-hero-badge strong {
+        display: block;
+        color: var(--brand-red);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.7rem;
+    }
+
+    .gf-hero-badge span {
+        color: #66666b;
+        font-size: 0.82rem;
+        font-weight: 700;
+    }
+
+    @media (max-width: 991.98px) {
+        .gf-hero {
+            min-height: auto;
+            background: linear-gradient(180deg, #fff 0%, #fff 58%, #f8f4f4 58%, #f8f4f4 100%);
+        }
+
+        .gf-hero-content {
+            max-width: 660px;
+            padding: 3.5rem 0 2rem;
+        }
+
+        .gf-hero h1 {
+            font-size: clamp(3.25rem, 12vw, 5.5rem);
+        }
+
+        .gf-hero-image-wrap {
+            min-height: 520px;
+            justify-content: center;
+            padding: 1.5rem 0 4rem;
+        }
+
+        .gf-hero-image {
+            width: min(82%, 480px);
+            height: 480px;
+        }
+
+        .gf-hero-badge {
+            bottom: 56px;
+            left: 6%;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .gf-hero-content {
+            padding-top: 2.5rem;
+        }
+
+        .gf-hero h1 {
+            font-size: 3.25rem;
+        }
+
+        .gf-hero-copy {
+            font-size: 1rem;
+        }
+
+        .gf-primary-button,
+        .gf-secondary-button {
+            width: 100%;
+        }
+
+        .gf-hero-image-wrap {
+            min-height: 430px;
+        }
+
+        .gf-hero-image {
+            width: 92%;
+            height: 390px;
+        }
+    }
+
+    .gf-about {
+        padding: 6.5rem 0;
+        background: #fff;
+    }
+
+    .gf-about-eyebrow {
+        display: block;
+        margin-bottom: 0.75rem;
+        color: var(--brand-red);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+    }
+
+    .gf-about h2 {
+        margin-bottom: 1.25rem;
+        color: var(--brand-dark);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.7rem, 5vw, 4.5rem);
+        line-height: 1;
+        letter-spacing: -0.04em;
+    }
+
+    .gf-about-copy {
+        color: #65656a;
+        font-size: 1.05rem;
+        line-height: 1.8;
+    }
+
+    .gf-about-details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin: 1.75rem 0;
+    }
+
+    .gf-about-detail {
+        min-height: 105px;
+        border: 1px solid #ebebed;
+        border-radius: 14px;
+        background: #fafafa;
+        padding: 1.1rem;
+    }
+
+    .gf-about-detail strong {
+        display: block;
+        margin-bottom: 0.35rem;
+        color: var(--brand-dark);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.25rem;
+    }
+
+    .gf-about-detail span {
+        color: #77777c;
+        font-size: 0.88rem;
+        line-height: 1.45;
+    }
+
+    .gf-about-gallery {
+        position: relative;
+        min-height: 520px;
+    }
+
+    .gf-about-main-image,
+    .gf-about-secondary-image {
+        position: absolute;
+        border-radius: 18px;
+        box-shadow: 0 20px 48px rgba(29, 29, 31, 0.13);
+        object-fit: cover;
+    }
+
+    .gf-about-main-image {
+        top: 0;
+        right: 0;
+        width: 72%;
+        height: 455px;
+        object-position: center top;
+    }
+
+    .gf-about-secondary-image {
+        bottom: 0;
+        left: 0;
+        width: 43%;
+        height: 260px;
+        border: 8px solid #fff;
+        object-position: center top;
+    }
+
+    .gf-about-location {
+        position: absolute;
+        right: 2%;
+        bottom: 8px;
+        width: 48%;
+        border: 1px solid #ebebed;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 14px 35px rgba(29, 29, 31, 0.12);
+        padding: 1rem 1.1rem;
+    }
+
+    #contact {
+        scroll-margin-top: 100px;
+    }
+
+    #reviews {
+        scroll-margin-top: 100px;
+    }
+
+    .gf-about-location small {
+        display: block;
+        color: var(--brand-red);
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .gf-about-location strong {
+        display: block;
+        margin-top: 0.25rem;
+        color: var(--brand-dark);
+        font-size: 0.92rem;
+    }
+
+    @media (max-width: 991.98px) {
+        .gf-about {
+            padding: 5rem 0;
+        }
+
+        .gf-about-gallery {
+            min-height: 480px;
+            margin-top: 2.5rem;
+        }
+
+        .gf-about-main-image {
+            height: 420px;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .gf-about-details {
+            grid-template-columns: 1fr;
+        }
+
+        .gf-about-gallery {
+            min-height: 400px;
+        }
+
+        .gf-about-main-image {
+            width: 82%;
+            height: 350px;
+        }
+
+        .gf-about-secondary-image {
+            width: 48%;
+            height: 210px;
+        }
+
+        .gf-about-location {
+            right: 0;
+            width: 58%;
+        }
+    }
+
+    .gf-collection {
+        padding: 6rem 0;
+        background: #f8f6f5;
+    }
+
+    .gf-collection-heading {
+        max-width: 680px;
+        margin: 0 auto 2.75rem;
+        text-align: center;
+    }
+
+    .gf-collection-eyebrow {
+        display: block;
+        margin-bottom: 0.75rem;
+        color: var(--brand-red);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+    }
+
+    .gf-collection-heading h2 {
+        margin-bottom: 1rem;
+        color: var(--brand-dark);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.6rem, 5vw, 4rem);
+        letter-spacing: -0.04em;
+    }
+
+    .gf-collection-heading p {
+        margin-bottom: 0;
+        color: #69696e;
+        line-height: 1.75;
+    }
+
+    .gf-collection-card {
+        position: relative;
+        min-height: 390px;
+        overflow: hidden;
+        border-radius: 18px;
+        background: #e8e4e2;
+        box-shadow: 0 12px 30px rgba(29, 29, 31, 0.08);
+    }
+
+    .gf-collection-card img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .gf-collection-card::after {
+        position: absolute;
+        inset: 30% 0 0;
+        background: linear-gradient(180deg, transparent, rgba(20, 18, 19, 0.76));
+        content: "";
+    }
+
+    .gf-collection-card:hover img {
+        transform: scale(1.05);
+    }
+
+    .gf-collection-caption {
+        position: absolute;
+        z-index: 1;
+        right: 1.25rem;
+        bottom: 1.25rem;
+        left: 1.25rem;
+        color: #fff;
+    }
+
+    .gf-collection-caption span {
+        display: block;
+        margin-bottom: 0.35rem;
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+    }
+
+    .gf-collection-caption h3 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+    }
+
+    @media (max-width: 767.98px) {
+        .gf-collection {
+            padding: 4.5rem 0;
+        }
+
+        .gf-collection-card {
+            min-height: 330px;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .gf-collection-card {
+            min-height: 390px;
+        }
+    }
+
+    #Shop {
+        padding: 6rem 0 !important;
+        background: #fff;
+    }
+
+    .gf-shop-heading {
+        max-width: 680px;
+        margin: 0 auto 2.75rem;
+        text-align: center;
+    }
+
+    .gf-shop-heading > span {
+        display: block;
+        margin-bottom: 0.75rem;
+        color: var(--brand-red);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+    }
+
+    .gf-shop-heading h2 {
+        margin-bottom: 1rem;
+        color: var(--brand-dark);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.6rem, 5vw, 4rem);
+        letter-spacing: -0.04em;
+    }
+
+    .gf-shop-heading p {
+        margin-bottom: 0;
+        color: #69696e;
+        line-height: 1.75;
+    }
+
+    #Shop .gf-product-column {
+        display: flex;
+    }
+
+    #Shop .card {
+        width: 100%;
+        overflow: hidden;
+        border: 1px solid #ece9e8 !important;
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 12px 34px rgba(29, 29, 31, 0.07);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #Shop .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 42px rgba(29, 29, 31, 0.12);
+    }
+
+    #Shop .card-body,
+    #Shop .card-body.bg-light {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        height: 100%;
+        background: #fff !important;
+        padding: 0 1.5rem 1.5rem !important;
+        text-align: left;
+    }
+
+    #Shop .gf-product-image {
+        display: block;
+        width: calc(100% + 3rem);
+        height: 290px;
+        margin: 0 -1.5rem 1.5rem;
+        object-fit: cover;
+        object-position: center 30%;
+    }
+
+    #Shop .card-body > .mb-3 {
+        width: 100%;
+        margin: 0 !important;
+    }
+
+    #Shop .card-body > .mb-3 svg {
+        display: none;
+    }
+
+    #Shop h5 {
+        margin-bottom: 0.5rem;
+        color: var(--brand-dark);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.5rem;
+    }
+
+    #Shop .display-3 {
+        margin: 0 0 0.75rem !important;
+        color: var(--brand-red) !important;
+        font-size: 1.5rem;
+        font-weight: 800;
+        line-height: 1.3;
+    }
+
+    #Shop ul {
+        flex-grow: 1;
+        margin: 0 0 1.25rem !important;
+        color: #727278;
+        font-size: 0.92rem;
+        line-height: 1.6;
+    }
+
+    #Shop .btn {
+        align-self: flex-start;
+        border: 1px solid var(--brand-red);
+        border-radius: 999px;
+        background: var(--brand-red);
+        padding: 0.7rem 1.2rem;
+        color: #fff;
+        font-size: 0.9rem;
+        font-weight: 700;
+    }
+
+    #Shop .btn:hover,
+    #Shop .btn:focus {
+        border-color: #991622;
+        background: #991622;
+    }
+
+    @media (max-width: 767.98px) {
+        #Shop {
+            padding: 4.5rem 0 !important;
+        }
+
+        #Shop .gf-product-image {
+            height: 320px;
+        }
+    }
+
+    .gf-contact {
+        padding: 6rem 0;
+        background: #f8f6f5;
+    }
+
+    .gf-contact-info {
+        position: relative;
+        height: 100%;
+        overflow: hidden;
+        border-radius: 22px;
+        background: linear-gradient(145deg, #292326, #171517);
+        padding: clamp(2rem, 5vw, 3.5rem);
+        color: #fff;
+    }
+
+    .gf-contact-info::after {
+        position: absolute;
+        right: -90px;
+        bottom: -120px;
+        width: 280px;
+        height: 280px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 50%;
+        box-shadow: 0 0 0 35px rgba(255, 255, 255, 0.035), 0 0 0 70px rgba(255, 255, 255, 0.025);
+        content: "";
+        pointer-events: none;
+    }
+
+    .gf-contact-eyebrow {
+        display: block;
+        margin-bottom: 0.85rem;
+        color: #f3a5ab;
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+    }
+
+    .gf-contact-info h2 {
+        max-width: 440px;
+        margin-bottom: 1rem;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.5rem, 4vw, 3.8rem);
+        letter-spacing: -0.04em;
+        line-height: 1.02;
+    }
+
+    .gf-contact-info > p {
+        max-width: 440px;
+        margin-bottom: 2rem;
+        color: rgba(255, 255, 255, 0.75);
+        line-height: 1.75;
+    }
+
+    .gf-contact-address {
+        position: relative;
+        z-index: 1;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.07);
+        padding: 1.25rem;
+    }
+
+    .gf-contact-address span {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #f3a5ab;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+    }
+
+    .gf-contact-address address {
+        margin-bottom: 0.75rem;
+        color: #fff;
+        font-size: 1.02rem;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 1.55;
+    }
+
+    .gf-contact-address a {
+        color: #fff;
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-decoration-color: rgba(255, 255, 255, 0.55);
+        text-underline-offset: 4px;
+    }
+
+    .gf-contact-form {
+        height: 100%;
+        border: 1px solid #ece9e8;
+        border-radius: 22px;
+        background: #fff;
+        box-shadow: 0 18px 48px rgba(29, 29, 31, 0.07);
+        padding: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .gf-contact-form h3 {
+        margin-bottom: 0.5rem;
+        color: var(--brand-dark);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 2rem;
+    }
+
+    .gf-contact-form-intro {
+        margin-bottom: 1.75rem;
+        color: #727278;
+        line-height: 1.6;
+    }
+
+    .gf-contact-form .form-label {
+        margin-bottom: 0.45rem;
+        color: #35353a;
+        font-size: 0.88rem;
+        font-weight: 700;
+    }
+
+    .gf-contact-form .form-control {
+        min-height: 52px;
+        border: 1px solid #e4e1e1;
+        border-radius: 10px;
+        background: #fbfafa;
+        padding: 0.8rem 0.95rem;
+        color: var(--brand-dark);
+    }
+
+    .gf-contact-form textarea.form-control {
+        min-height: 145px;
+        resize: vertical;
+    }
+
+    .gf-contact-form .form-control:focus {
+        border-color: var(--brand-red);
+        background: #fff;
+        box-shadow: 0 0 0 0.2rem rgba(185, 28, 42, 0.12);
+    }
+
+    .gf-contact-submit {
+        min-height: 52px;
+        border: 1px solid var(--brand-red);
+        border-radius: 999px;
+        background: var(--brand-red);
+        padding: 0.75rem 1.5rem;
+        color: #fff;
+        font-weight: 700;
+    }
+
+    .gf-contact-submit:hover,
+    .gf-contact-submit:focus {
+        border-color: #991622;
+        background: #991622;
+        color: #fff;
+    }
+
+    @media (max-width: 991.98px) {
+        .gf-contact {
+            padding: 4.5rem 0;
+        }
+
+        .gf-contact-form {
+            margin-top: 1.5rem;
+        }
+    }
+
+    .gf-reviews {
+        padding: 5.5rem 0;
+        background: #fff;
+    }
+
+    .gf-review-card {
+        max-width: 850px;
+        margin: 0 auto;
+        border: 1px solid #f1d8dd;
+        border-radius: 22px;
+        background: linear-gradient(135deg, #fff5f6, #fff);
+        padding: clamp(2rem, 5vw, 3.5rem);
+        text-align: center;
+    }
+
+    .gf-review-eyebrow {
+        display: block;
+        margin-bottom: 0.75rem;
+        color: var(--brand-red);
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+    }
+
+    .gf-review-card h2 {
+        margin-bottom: 1rem;
+        color: var(--brand-dark);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.2rem, 4vw, 3.5rem);
+        letter-spacing: -0.04em;
+    }
+
+    .gf-review-card p {
+        max-width: 600px;
+        margin: 0 auto 1.5rem;
+        color: #69696e;
+        line-height: 1.75;
+    }
+
+    .gf-review-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+    }
+
+    .gf-footer {
+        border-top: 1px solid #b9154d;
+        background: #d81b60;
+        color: #fff;
+    }
+
+    .gf-footer .text-muted,
+    .gf-footer .text-dark,
+    .gf-footer .text-primary {
+        color: #fff !important;
+    }
+
+    .gf-footer a {
+        color: #fff;
+        transition: color 0.2s ease;
+    }
+
+    .gf-footer a:hover,
+    .gf-footer a:focus {
+        color: #ffe3ec !important;
+    }
+
+    .gf-footer .border-top {
+        border-color: rgba(255, 255, 255, 0.4) !important;
+    }
+    </style>
+</head>
+<body>
+<header class="fixed-top">
+    <nav class="navbar navbar-expand-lg gf-navbar" aria-label="Primary navigation">
+        <div class="container">
+            <a class="navbar-brand gf-brand" href="#" aria-label="Grace Fashions home">
+                <img class="gf-logo" src="file:///C:/Users/Clarks%20CMD/Downloads/image_497209a0.jpg" alt="Grace Fashions">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#gfNavigation"
+                aria-controls="gfNavigation" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="gfNavigation">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about-us">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#Display">Collection</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#Shop">Pricing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#reviews">Reviews</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact Us</a>
+                    </li>
+                </ul>
+                <a class="gf-shop-button" href="#Shop">Shop Now</a>
+            </div>
+        </div>
+    </nav>
+</header>
+<section class="gf-hero" aria-labelledby="hero-heading">
+    <div class="container">
+        <div class="row align-items-center gx-lg-5">
+            <div class="col-lg-6">
+                <div class="gf-hero-content">
+                    <span class="gf-hero-eyebrow">Style starts here</span>
+                    <h1 id="hero-heading">Dress with <em>class.</em></h1>
+                    <p class="gf-hero-copy">
+                        Discover fashion that feels unmistakably yours. From elegant occasion wear
+                        to everyday statements, Grace Fashions brings quality, confidence and class together.
+                    </p>
+                    <div class="gf-hero-actions">
+                        <a class="gf-primary-button" href="#Shop">Shop the collection</a>
+                        <a class="gf-secondary-button" href="#Display">Explore wardrobe</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="gf-hero-image-wrap">
+                    <img class="gf-hero-image"
+                        src="file:///C:/Users/Clarks%20CMD/Downloads/dress27.jpeg"
+                        alt="Elegant fashion from Grace Fashions">
+                    <div class="gf-hero-badge">
+                        <strong>10+ years</strong>
+                        <span>of style &amp; confidence</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="about-us" class="gf-about" aria-labelledby="about-heading">
+    <div class="container">
+        <div class="row align-items-center gx-lg-5">
+            <div class="col-lg-6">
+                <span class="gf-about-eyebrow">Our story</span>
+                <h2 id="about-heading">Fashion with purpose.</h2>
+                <p class="gf-about-copy">
+                    Founded by Grace and her family in 2015, Grace Fashions began with a simple
+                    belief: everyone deserves to look and feel exceptional. Today, we bring together
+                    handcrafted style, carefully selected pieces and a warm shopping experience for
+                    customers across Uganda.
+                </p>
+                <div class="gf-about-details">
+                    <div class="gf-about-detail">
+                        <strong>Established 2015</strong>
+                        <span>A decade of trusted style and personal service.</span>
+                    </div>
+                    <div class="gf-about-detail">
+                        <strong>Quality first</strong>
+                        <span>Thoughtfully chosen fashion for every occasion.</span>
+                    </div>
+                </div>
+                <a class="gf-secondary-button" href="#Display">Discover our collection</a>
+            </div>
+            <div class="col-lg-6">
+                <div class="gf-about-gallery">
+                    <img class="gf-about-main-image"
+                        src="file:///C:/Users/Clarks%20CMD/Downloads/dress6.jpeg"
+                        alt="Grace Fashions clothing collection">
+                    <img class="gf-about-secondary-image"
+                        src="file:///C:/Users/Clarks%20CMD/Downloads/dress4.jpeg"
+                        alt="Elegant dress from Grace Fashions">
+                    <div class="gf-about-location">
+                        <small>Visit us</small>
+                        <strong>Nabugabo Street,Nakasero Complex</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="Display" class="gf-collection" aria-labelledby="collection-heading">
+    <div class="container">
+        <div class="gf-collection-heading">
+            <span class="gf-collection-eyebrow">The showroom</span>
+            <h2 id="collection-heading">Find your moment.</h2>
+            <p>From celebrations to everyday confidence, explore styles made to help you feel your best.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-sm-6 col-lg-4">
+                <article class="gf-collection-card">
+                    <img src="file:///C:/Users/Clarks%20CMD/Downloads/dress18.jpeg" alt="Elegant occasion dress">
+                    <div class="gf-collection-caption">
+                        <span>For the special days</span>
+                        <h3>Occasion wear</h3>
+                    </div>
+                </article>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <article class="gf-collection-card">
+                    <img src="file:///C:/Users/Clarks%20CMD/Downloads/dress19.jpeg" alt="Statement fashion look">
+                    <div class="gf-collection-caption">
+                        <span>Make an entrance</span>
+                        <h3>Statement style</h3>
+                    </div>
+                </article>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <article class="gf-collection-card">
+                    <img src="file:///C:/Users/Clarks%20CMD/Downloads/dress16.jpeg" alt="Modern dress from the collection">
+                    <div class="gf-collection-caption">
+                        <span>Effortlessly elegant</span>
+                        <h3>Modern classics</h3>
+                    </div>
+                </article>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <article class="gf-collection-card">
+                    <img src="file:///C:/Users/Clarks%20CMD/Downloads/dress17.jpeg" alt="Fashion for a confident look">
+                    <div class="gf-collection-caption">
+                        <span>Made to feel like you</span>
+                        <h3>Everyday confidence</h3>
+                    </div>
+                </article>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <article class="gf-collection-card">
+                    <img src="file:///C:/Users/Clarks%20CMD/Downloads/dress20.jpeg" alt="Colorful fashion ensemble">
+                    <div class="gf-collection-caption">
+                        <span>Color, cut and character</span>
+                        <h3>Standout pieces</h3>
+                    </div>
+                </article>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <article class="gf-collection-card">
+                    <img src="file:///C:/Users/Clarks%20CMD/Downloads/dress21.jpeg" alt="Grace Fashions latest look">
+                    <div class="gf-collection-caption">
+                        <span>Your next favorite</span>
+                        <h3>New arrivals</h3>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="Shop" class="py-5">
+	<div class="container">
+		<div class="row justify-content-center text-center mb-2 mb-lg-4">
+			<div class="col-12 col-lg-8 col-xxl-7 text-center mx-auto gf-shop-heading">
+				<span>Grace Fashions</span>
+				<h2>Style for every occasion.</h2>
+				<p>Explore party, formal and casual looks, thoughtfully selected to help you feel confident and look your best.</p>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-md-4 gf-product-column">
+				<div class="card text-center border-0">
+					<div class="card-body py-5">
+						<div class="mb-3 mx-auto">
+							<img class="gf-product-image" src="file:///C:/Users/Clarks%20CMD/Downloads/dress27.jpeg" alt="Party dress from Grace Fashions">
+							<svg class="bi bi-rocket" fill="currentColor" height="48" viewbox="0 0 16 16" width="48" xmlns="http://www.w3.org/2000/svg">
+							<path d="M8 8c.828 0 1.5-.895 1.5-2S8.828 4 8 4s-1.5.895-1.5 2S7.172 8 8 8Z"></path>
+							<path d="M11.953 8.81c-.195-3.388-.968-5.507-1.777-6.819C9.707 1.233 9.23.751 8.857.454a3.495 3.495 0 0 0-.463-.315A2.19 2.19 0 0 0 8.25.064.546.546 0 0 0 8 0a.549.549 0 0 0-.266.073 2.312 2.312 0 0 0-.142.08 3.67 3.67 0 0 0-.459.33c-.37.308-.844.803-1.31 1.57-.805 1.322-1.577 3.433-1.774 6.756l-1.497 1.826-.004.005A2.5 2.5 0 0 0 2 12.202V15.5a.5.5 0 0 0 .9.3l1.125-1.5c.166-.222.42-.4.752-.57.214-.108.414-.192.625-.281l.198-.084c.7.428 1.55.635 2.4.635.85 0 1.7-.207 2.4-.635.067.03.132.056.196.083.213.09.413.174.627.282.332.17.586.348.752.57l1.125 1.5a.5.5 0 0 0 .9-.3v-3.298a2.5 2.5 0 0 0-.548-1.562l-1.499-1.83ZM12 10.445v.055c0 .866-.284 1.585-.75 2.14.146.064.292.13.425.199.39.197.8.46 1.1.86L13 14v-1.798a1.5 1.5 0 0 0-.327-.935L12 10.445ZM4.75 12.64C4.284 12.085 4 11.366 4 10.5v-.054l-.673.82a1.5 1.5 0 0 0-.327.936V14l.225-.3c.3-.4.71-.664 1.1-.861.133-.068.279-.135.425-.199ZM8.009 1.073c.063.04.14.094.226.163.284.226.683.621 1.09 1.28C10.137 3.836 11 6.237 11 10.5c0 .858-.374 1.48-.943 1.893C9.517 12.786 8.781 13 8 13c-.781 0-1.517-.214-2.057-.607C5.373 11.979 5 11.358 5 10.5c0-4.182.86-6.586 1.677-7.928.409-.67.81-1.082 1.096-1.32.09-.076.17-.135.236-.18Z"></path>
+							<path d="M9.479 14.361c-.48.093-.98.139-1.479.139-.5 0-.999-.046-1.479-.139L7.6 15.8a.5.5 0 0 0 .8 0l1.079-1.439Z"></path></svg>
+						</div>
+						<h5 class="fw-bold">Party</h5>
+						<div class="display-3 fw-bold my-4 text-primary">
+							UGX 56,000
+						</div>
+						<ul class="list-unstyled mt-3">
+							<li>Party dresses and standout occasion looks.</li>
+						</ul><a class="btn btn-primary btn-lg mt-4" href="#Display">Explore styles</a>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4 gf-product-column">
+				<div class="card text-center border-0">
+					<div class="card-body bg-light py-5">
+						<div class="mb-3 mx-auto">
+							<img class="gf-product-image" src="file:///C:/Users/Clarks%20CMD/Downloads/dress18.jpeg" alt="Formal occasion dress from Grace Fashions">
+							<svg class="bi bi-magic" fill="currentColor" height="48" viewbox="0 0 16 16" width="48" xmlns="http://www.w3.org/2000/svg">
+							<path d="M9.5 2.672a.5.5 0 1 0 1 0V.843a.5.5 0 0 0-1 0v1.829Zm4.5.035A.5.5 0 0 0 13.293 2L12 3.293a.5.5 0 1 0 .707.707L14 2.707ZM7.293 4A.5.5 0 1 0 8 3.293L6.707 2A.5.5 0 0 0 6 2.707L7.293 4Zm-.621 2.5a.5.5 0 1 0 0-1H4.843a.5.5 0 1 0 0 1h1.829Zm8.485 0a.5.5 0 1 0 0-1h-1.829a.5.5 0 0 0 0 1h1.829ZM13.293 10A.5.5 0 1 0 14 9.293L12.707 8a.5.5 0 1 0-.707.707L13.293 10ZM9.5 11.157a.5.5 0 0 0 1 0V9.328a.5.5 0 0 0-1 0v1.829Zm1.854-5.097a.5.5 0 0 0 0-.706l-.708-.708a.5.5 0 0 0-.707 0L8.646 5.94a.5.5 0 0 0 0 .707l.708.708a.5.5 0 0 0 .707 0l1.293-1.293Zm-3 3a.5.5 0 0 0 0-.706l-.708-.708a.5.5 0 0 0-.707 0L.646 13.94a.5.5 0 0 0 0 .707l.708.708a.5.5 0 0 0 .707 0L8.354 9.06Z"></path></svg>
+						</div>
+						<h5 class="fw-bold">Formal</h5>
+						<div class="display-3 fw-bold my-4 text-primary">
+							UGX 80,000
+						</div>
+						<ul class="list-unstyled mt-3">
+							<li>Elegant formalwear for celebrations and special events.</li>
+						</ul><a class="btn btn-primary btn-lg mt-4" href="#Display">Explore styles</a>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4 gf-product-column">
+				<div class="card text-center border-0">
+					<div class="card-body py-5">
+						<div class="mb-3 mx-auto">
+							<img class="gf-product-image" src="file:///C:/Users/Clarks%20CMD/Downloads/dress16.jpeg" alt="Casual outfit from Grace Fashions">
+							<svg class="bi bi-buildings" fill="currentColor" height="48" viewbox="0 0 16 16" width="48" xmlns="http://www.w3.org/2000/svg">
+							<path d="M14.763.075A.5.5 0 0 1 15 .5v15a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5V14h-1v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V10a.5.5 0 0 1 .342-.474L6 7.64V4.5a.5.5 0 0 1 .276-.447l8-4a.5.5 0 0 1 .487.022ZM6 8.694 1 10.36V15h5V8.694ZM7 15h2v-1.5a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 .5.5V15h2V1.309l-7 3.5V15Z"></path>
+							<path d="M2 11h1v1H2v-1Zm2 0h1v1H4v-1Zm-2 2h1v1H2v-1Zm2 0h1v1H4v-1Zm4-4h1v1H8V9Zm2 0h1v1h-1V9Zm-2 2h1v1H8v-1Zm2 0h1v1h-1v-1Zm2-2h1v1h-1V9Zm0 2h1v1h-1v-1ZM8 7h1v1H8V7Zm2 0h1v1h-1V7Zm2 0h1v1h-1V7ZM8 5h1v1H8V5Zm2 0h1v1h-1V5Zm2 0h1v1h-1V5Zm0-2h1v1h-1V3Z"></path></svg>
+						</div>
+						<h5 class="fw-bold">Casual</h5>
+						<div class="display-3 fw-bold my-4 text-primary">
+							UGX 40,000
+						</div>
+						<ul class="list-unstyled mt-3">
+							<li>Easy-to-wear pieces for everyday style.</li>
+						</ul><a class="btn btn-primary btn-lg mt-4" href="#Display">Explore styles</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<section class="gf-reviews" aria-labelledby="reviews-heading">
+    <div class="container">
+        <div class="gf-review-card">
+            <span class="gf-review-eyebrow">Customer feedback</span>
+            <h2 id="reviews-heading">Have you shopped with us?</h2>
+            <p>Your experience helps us keep bringing style and service you can feel good about. Tell us what you loved or how we can do better.</p>
+            <div class="gf-review-actions">
+                <a class="gf-primary-button" href="#contact">Share your experience</a>
+                <a class="gf-secondary-button" href="#reviews">Read customer reviews</a>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="reviews" class="py-5" aria-labelledby="testimonials-heading">
+	<div class="container">
+		<div class="row justify-content-center text-center mb-2 mb-lg-4">
+			<div class="col-12 col-lg-8 col-xxl-7 text-center mx-auto">
+				<span class="text-muted">Raving Fans</span>
+				<h2 id="testimonials-heading" class="display-5 fw-bold">Our Testimonials</h2>
+				<p class="lead">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Soluta harum ipsum venenatis metus sem veniam eveniet aperiam suscipit.</p>
+			</div>
+		</div>
+		<div class="row g-5 py-4 justify-content-center">
+			<div class="col-lg-8">
+				<div class="d-flex align-items-start mb-4">
+					<img alt="" class="img-fluid rounded-circle me-3" height="96" src="https://freefrontend.dev/assets/square-small.png" width="96">
+					<div class="bg-light p-3 p-md-4">
+						<div class="text-primary mb-1">
+							<svg class="bi bi-quote" fill="currentColor" height="32" viewbox="0 0 16 16" width="32" xmlns="http://www.w3.org/2000/svg">
+							<path d="M12 12a1 1 0 0 0 1-1V8.558a1 1 0 0 0-1-1h-1.388c0-.351.021-.703.062-1.054.062-.372.166-.703.31-.992.145-.29.331-.517.559-.683.227-.186.516-.279.868-.279V3c-.579 0-1.085.124-1.52.372a3.322 3.322 0 0 0-1.085.992 4.92 4.92 0 0 0-.62 1.458A7.712 7.712 0 0 0 9 7.558V11a1 1 0 0 0 1 1h2Zm-6 0a1 1 0 0 0 1-1V8.558a1 1 0 0 0-1-1H4.612c0-.351.021-.703.062-1.054.062-.372.166-.703.31-.992.145-.29.331-.517.559-.683.227-.186.516-.279.868-.279V3c-.579 0-1.085.124-1.52.372a3.322 3.322 0 0 0-1.085.992 4.92 4.92 0 0 0-.62 1.458A7.712 7.712 0 0 0 3 7.558V11a1 1 0 0 0 1 1h2Z"></path></svg>
+						</div>
+						<p class="lead">At half-past eight the door opened, the policeman appeared, and, requesting them to follow him, led the way to an adjoining hall</p>
+						<div class="text-end pt-2">
+							<h5 class="fw-bold">John Doe</h5>
+							<div class="text-muted">
+								Graphic Designer
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="d-flex align-items-start">
+				<div class="bg-light p-3 p-md-4">
+					<div class="text-primary mb-1">
+						<svg class="bi bi-quote" fill="currentColor" height="32" viewbox="0 0 16 16" width="32" xmlns="http://www.w3.org/2000/svg">
+						<path d="M12 12a1 1 0 0 0 1-1V8.558a1 1 0 0 0-1-1h-1.388c0-.351.021-.703.062-1.054.062-.372.166-.703.31-.992.145-.29.331-.517.559-.683.227-.186.516-.279.868-.279V3c-.579 0-1.085.124-1.52.372a3.322 3.322 0 0 0-1.085.992 4.92 4.92 0 0 0-.62 1.458A7.712 7.712 0 0 0 9 7.558V11a1 1 0 0 0 1 1h2Zm-6 0a1 1 0 0 0 1-1V8.558a1 1 0 0 0-1-1H4.612c0-.351.021-.703.062-1.054.062-.372.166-.703.31-.992.145-.29.331-.517.559-.683.227-.186.516-.279.868-.279V3c-.579 0-1.085.124-1.52.372a3.322 3.322 0 0 0-1.085.992 4.92 4.92 0 0 0-.62 1.458A7.712 7.712 0 0 0 3 7.558V11a1 1 0 0 0 1 1h2Z"></path></svg>
+					</div>
+					<p class="lead">At half-past eight the door opened, the policeman appeared, and, requesting them to follow him, led the way to an adjoining hall</p>
+					<div class="text-end pt-2">
+						<h5 class="fw-bold">John Doe</h5>
+						<div class="text-muted">
+							Graphic Designer
+						</div>
+					</div>
+				</div><img alt="" class="img-fluid rounded-circle ms-3" height="96" src="https://freefrontend.dev/assets/square-small.png" width="96"></div>
+			</div>
+		</div>
+	</div>
+</section>
+<section id="contact" class="gf-contact" aria-labelledby="contact-heading">
+    <div class="container">
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-5">
+                <div class="gf-contact-info">
+                    <span class="gf-contact-eyebrow">Let’s talk style</span>
+                    <h2 id="contact-heading">We’d love to hear from you.</h2>
+                    <p>Tell us what you’re looking for, ask about a style, or stop by the boutique. We’re here to help you find something that feels just right.</p>
+                    <div class="gf-contact-address">
+                        <span>Visit the boutique</span>
+                        <address>Nabugabo Street, Nakasero Complex, Kampala</address>
+                        <a href="https://www.google.com/maps/search/?api=1&amp;query=Nabugabo+Street%2C+Nakasero+Complex%2C+Kampala" target="_blank" rel="noopener noreferrer">Get directions</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <form class="gf-contact-form">
+                    <h3>Chat to us</h3>
+                    <p class="gf-contact-form-intro">Tell us your dream your vision lets envision.</p>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="contact-name">Your name</label>
+                            <input class="form-control" id="contact-name" name="name" autocomplete="name" placeholder="e.g. Grace" required type="text">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="contact-phone">Phone number</label>
+                            <input class="form-control" id="contact-phone" name="phone" autocomplete="tel" placeholder="How can we reach you?" type="tel">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="contact-message">Whats your style?</label>
+                            <textarea class="form-control" id="contact-message" name="message" placeholder="Tell us about the occasion, style, or item you have in mind..." required rows="5"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button class="btn gf-contact-submit" type="submit">Make dreams reality</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+<footer class="gf-footer py-4">
+	<div class="container">
+		<div class="row justify-content-between pt-4 pb-3 pb-lg-5">
+			<div class="col-12 col-lg-7">
+				<a href=""><img alt="Grace Fashions Logo" class="img-fluid mb-3" height="" src="file:///C:/Users/Clarks%20CMD/Downloads/image_497209a0.jpg" width="300"></a>
+				<p class="mb-3">Here at Grace Fashions we dress to impress. So lets knock them dead with our jaw dropping styles .</p>
+				<div class="mb-3">
+					<a class="me-2" href=""><svg class="bi bi-pinterest text-primary" fill="currentColor" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+					<path d="M8 0a8 8 0 0 0-2.915 15.452c-.07-.633-.134-1.606.027-2.297.146-.625.938-3.977.938-3.977s-.239-.479-.239-1.187c0-1.113.645-1.943 1.448-1.943.682 0 1.012.512 1.012 1.127 0 .686-.437 1.712-.663 2.663-.188.796.4 1.446 1.185 1.446 1.422 0 2.515-1.5 2.515-3.664 0-1.915-1.377-3.254-3.342-3.254-2.276 0-3.612 1.707-3.612 3.471 0 .688.265 1.425.595 1.826a.24.24 0 0 1 .056.23c-.061.252-.196.796-.222.907-.035.146-.116.177-.268.107-1-.465-1.624-1.926-1.624-3.1 0-2.523 1.834-4.84 5.286-4.84 2.775 0 4.932 1.977 4.932 4.62 0 2.757-1.739 4.976-4.151 4.976-.811 0-1.573-.421-1.834-.919l-.498 1.902c-.181.695-.669 1.566-.995 2.097A8 8 0 1 0 8 0z"></path></svg></a> <a class="me-2" href=""><svg class="bi bi-twitter text-primary" fill="currentColor" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+					<path d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z"></path></svg></a> <a class="me-2" href=""><svg class="bi bi-facebook text-primary" fill="currentColor" height="16" viewbox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+					<path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"></path></svg></a>
+				</div>
+			</div>
+			<div class="col-12 col-lg-2 small text-lg-end mb-4 md-lg-0 pt-1">
+				<p class="mb-1"><a class="text-dark text-decoration-none" href="">Home</a></p>
+				<p class="mb-1"><a class="text-dark text-decoration-none" href="">address</a></p>
+				<p class="mb-1"><a class="text-dark text-decoration-none" href="">About</a></p>
+				<p class="mb-0"><a class="text-dark text-decoration-none" href="">Contacts</a></p>
+			</div>
+			<div class="col-12 col-lg-3 pt-1 small text-lg-end">
+				<p class="mb-1">Nakasero Complax</p>
+				<p class="mb-1">Nabugabo Street</p>
+				<p class="mb-1">Tel: +256 772663356</p>
+				<p class="mb-0"><a class="text-dark text-decoration-none" href="">gracefashions@gmail.com</a></p>
+			</div>
+		</div>
+		<div class="border-top d-lg-none"></div>
+		<div class="d-lg-flex justify-content-between py-3">
+			<div class="small">
+				<span class="d-block d-lg-inline text-muted mb-2 mb-lg-0 me-lg-5">© 2016 GraceFashions.ltd. All rights reserved.</span> <a class="d-block d-lg-inline text-muted mb-2 mb-lg-0 me-lg-5" href="">Privacy Policy</a> <a class="d-block d-lg-inline text-muted mb-2 mb-lg-0 me-lg-5" href="">Terms of Service</a>
+			</div>
+			<div class="small">
+				<span class="text-muted"><a class="text-muted" href="">Styling Uganda</a></span>
+			</div>
+		</div>
+	</div>
+</footer>
+</body>
+</html>
